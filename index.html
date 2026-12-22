@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS語法入門</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header hero" id="top">
+    <h1 class="site-title">CSS語法入門</h1>
+    <nav class="site-nav">
+      <a href="index.html" class="is-current">首頁</a>
+      <a href="page1.html">CSS基本觀念</a>
+      <a href="page2.html">CSS屬性詞典</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <p class="intro">HTML與CSS是製作網頁時最基本的兩種技術，兩者各自負責不同的工作，搭配使用才能構成一個完整的網頁。</p>
+
+    <h2>HTML：網頁的結構與內容</h2>
+    <p>HTML負責定義頁面中有哪些內容，例如標題、段落、圖片與連結。它像是網頁的骨架，決定內容的層級與排列順序。</p>
+
+    <h2>CSS：網頁的外觀與版面</h2>
+    <p>CSS負責描述這些元素如何呈現，包括顏色、字型、間距與版面位置。CSS規則由選擇器與宣告組成，選擇器指定要套用的元素，宣告則設定樣式的內容。</p>
+
+    <h2>為什麼要把內容與樣式分開</h2>
+    <p>將內容與呈現方式分離，能把網站的外觀集中在外部的CSS檔案中管理。修改一個樣式表，就能同時改變多個頁面的版面與外觀；HTML 也因此更簡潔，有助於螢幕閱讀器等輔助工具使用。</p>
+
+    <h2>兩者如何連結</h2>
+    <p>CSS可以寫在HTML元素的style屬性中、寫在文件的style區塊內，或獨立成 .css 檔案，再透過@import或link元素引入網頁。獨立的樣式檔是最常見的做法。</p>
+
+  </main>
+<h3 class="bott">網頁製作者：鄭旭佑｜學材二｜U11417028</p>
+<a href="#top" class="float-btn">回頂部</a>
+<a class="float-img" href="don’t_click_it.html"></a>
+
+</body>
+</html>

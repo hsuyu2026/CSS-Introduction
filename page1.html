@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS基本觀念</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <h1 class="site-title">CSS基本觀念</h1>
+    <nav class="site-nav">
+      <a href="index.html">首頁</a>
+      <a href="page1.html" class="is-current">CSS基本觀念</a>
+      <a href="page2.html">CSS屬性詞典</a>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <p>CSS是用來為 HTML 元素設定樣式的語言。它的核心做法是先選定要設定的元素，再指定該元素的樣式。以下依序介紹套用方式、基本語法、選擇器、顏色、盒模型與版面配置。</p>
+
+    <nav class="toc">
+      <p class="toc-title">目錄</p>
+      <ul class="toc-list">
+        <li><a href="#sec-1">一、套用CSS的三種方式</a></li>
+        <li><a href="#sec-2">二、基本語法</a></li>
+        <li><a href="#sec-3">三、選擇器的類型</a>
+          <ul class="toc-list toc-sub">
+            <li><a href="#sec-3-1">標籤選擇器</a></li>
+            <li><a href="#sec-3-2">類別選擇器</a></li>
+            <li><a href="#sec-3-3">id 選擇器</a></li>
+            <li><a href="#sec-3-4">子孫選擇器</a></li>
+            <li><a href="#sec-3-5">子選擇器</a></li>
+            <li><a href="#sec-3-6">同層相鄰選擇器</a></li>
+            <li><a href="#sec-3-7">同層全體選擇器</a></li>
+          </ul>
+        </li>
+        <li><a href="#sec-4">四、顏色的三種寫法</a></li>
+        <li><a href="#sec-5">五、盒模型</a></li>
+        <li><a href="#sec-6">六、區塊與行內元素</a></li>
+        <li><a href="#sec-7">七、版面配置</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="sec-1">一、套用CSS的三種方式</h2>
+    <p>CSS可以寫在三個地方，影響範圍由小到大。</p>
+
+    <p>1. 內嵌樣式：直接寫在元素的style屬性中，只影響該元素。</p>
+<pre><code><span class="tk-pun">&lt;</span><span class="tk-tag">body</span> <span class="tk-attr">style</span><span class="tk-pun">=</span><span class="tk-str">"color:white; background:purple"</span><span class="tk-pun">&gt;</span></code></pre>
+
+    <p>2. 內部樣式表：寫在 head 內的style元素中，影響整個頁面。</p>
+<pre><code><span class="tk-pun">&lt;</span><span class="tk-tag">style</span><span class="tk-pun">&gt;</span>
+  <span class="tk-sel">body</span> <span class="tk-pun">{</span><span class="tk-prop">color</span><span class="tk-pun">:</span><span class="tk-kw">white</span><span class="tk-pun">;</span> <span class="tk-prop">background</span><span class="tk-pun">:</span><span class="tk-kw">purple</span><span class="tk-pun">}</span>
+<span class="tk-pun">&lt;/</span><span class="tk-tag">style</span><span class="tk-pun">&gt;</span></code></pre>
+
+    <p>3. 外部樣式表：獨立成 .css 檔案，再以@import或link連結。同一份樣式表可套用到多個頁面。</p>
+<pre><code><span class="tk-pun">&lt;</span><span class="tk-tag">link</span> <span class="tk-attr">rel</span><span class="tk-pun">=</span><span class="tk-str">"stylesheet"</span> <span class="tk-attr">href</span><span class="tk-pun">=</span><span class="tk-str">"body.css"</span> <span class="tk-attr">type</span><span class="tk-pun">=</span><span class="tk-str">"text/css"</span><span class="tk-pun">&gt;</span></code></pre>
+
+    <h2 id="sec-2">二、基本語法</h2>
+    <p>CSS規則由選擇器與宣告組成。宣告以大括號括起，每一條宣告以分號結束，屬性與值之間以冒號分隔。</p>
+<pre><code><span class="tk-sel">h1</span> <span class="tk-pun">{</span><span class="tk-prop">color</span><span class="tk-pun">:</span><span class="tk-kw">blue</span><span class="tk-pun">;</span> <span class="tk-prop">text-align</span><span class="tk-pun">:</span><span class="tk-kw">center</span><span class="tk-pun">;</span><span class="tk-pun">}</span></code></pre>
+    <p>註解以 /* 開頭，以 */ 結束。</p>
+<pre><code><span class="tk-sel">p</span> <span class="tk-pun">{</span><span class="tk-prop">color</span><span class="tk-pun">:</span><span class="tk-kw">red</span><span class="tk-pun">;</span> <span class="tk-prop">text-align</span><span class="tk-pun">:</span><span class="tk-kw">center</span><span class="tk-pun">;</span><span class="tk-pun">}</span>   <span class="tk-com">/* 此段文字紅色，置中對齊 */</span></code></pre>
+
+    <h2 id="sec-3">三、選擇器的類型</h2>
+
+    <h3 id="sec-3-1">標籤選擇器</h3>
+    <p>直接以HTML標籤名稱指定，會套用到頁面中所有該標籤的元素。</p>
+<pre><code><span class="tk-sel">img</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">border-radius</span><span class="tk-pun">: </span><span class="tk-num">10px</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre>
+
+    <h3 id="sec-3-2">類別選擇器</h3>
+    <p>以點號（.）表示，搭配HTML的class屬性使用。同一個類別可以用在多個元素上。</p>
+<pre><code><span class="tk-sel">.place</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">background</span><span class="tk-pun">: </span><span class="tk-kw">lightblue</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre>
+
+    <h3 id="sec-3-3">id 選擇器</h3>
+    <p>以井字號（#）表示，搭配id屬性使用。一個頁面中，每個id只能使用一次。</p>
+<pre><code><span class="tk-sel">#content</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">background</span><span class="tk-pun">: </span><span class="tk-kw">coral</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre>
+
+    <h3 id="sec-3-4">子孫選擇器</h3>
+    <p>以空白分隔，選取某元素內所有層級的後代元素。</p>
+<pre><code><span class="tk-sel">p</span> <span class="tk-sel">span</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">color</span><span class="tk-pun">: </span><span class="tk-kw">darkblue</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre>
+
+    <h3 id="sec-3-5">子選擇器</h3>
+    <p>以大於號（&gt;）分隔，只選取直接的子元素，不包含更深層的元素。</p>
+<pre><code><span class="tk-sel">#myUL2</span> <span class="tk-pun">&gt;</span> <span class="tk-sel">li</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">list-style-type</span><span class="tk-pun">: </span><span class="tk-kw">lower-alpha</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre>
+
+    <h3 id="sec-3-6">同層相鄰選擇器</h3>
+    <p>以加號（+）分隔，只選取緊接在後面的同層元素。</p>
+<pre><code><span class="tk-sel">#ex1</span> <span class="tk-pun">+</span> <span class="tk-sel">ul</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">background-color</span><span class="tk-pun">: </span><span class="tk-kw">green</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre>
+
+    <h3 id="sec-3-7">同層全體選擇器</h3>
+    <p>以波浪號（~）分隔，選取其後所有的同層元素。</p>
+<pre><code><span class="tk-sel">#ex2</span> <span class="tk-pun">~</span> <span class="tk-sel">ul</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">background-color</span><span class="tk-pun">: </span><span class="tk-kw">chocolate</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre>
+
+    <h2 id="sec-4">四、顏色的三種寫法</h2>
+    <p>顏色可以使用名稱、十六進位代碼或RGB數值表示，三者效果相同。</p>
+<pre><code><span class="tk-prop">color</span><span class="tk-pun">: </span><span class="tk-kw">red</span><span class="tk-pun">;</span>
+<span class="tk-prop">color</span><span class="tk-pun">: </span><span class="tk-num">#ff0000</span><span class="tk-pun">;</span>
+<span class="tk-prop">color</span><span class="tk-pun">: </span><span class="tk-fn">rgb(</span><span class="tk-num">255</span>,<span class="tk-num">0</span>,<span class="tk-num">0</span>)<span class="tk-pun">;</span></code></pre>
+
+    <h2 id="sec-5">五、盒模型</h2>
+    <p>每個HTML元素都可以看成一個盒子，由內到外依序為內容、內距（padding）、邊框（border）與外距（margin）。</p>
+<pre><code><span class="tk-sel">div</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">width</span><span class="tk-pun">: </span><span class="tk-num">200px</span><span class="tk-pun">;</span>
+  <span class="tk-prop">padding</span><span class="tk-pun">: </span><span class="tk-num">20px</span> <span class="tk-num">60px</span> <span class="tk-num">100px</span> <span class="tk-num">140px</span><span class="tk-pun">;</span>
+  <span class="tk-prop">border</span><span class="tk-pun">: </span><span class="tk-num">5px</span> <span class="tk-kw">red</span> <span class="tk-kw">solid</span><span class="tk-pun">;</span>
+  <span class="tk-prop">margin</span><span class="tk-pun">: </span><span class="tk-num">30px</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre>
+    <p>padding的四個數值依序代表上、右、下、左。margin設為 0 auto 時，區塊會在頁面中水平置中。</p>
+
+    <h2 id="sec-6">六、區塊與行內元素</h2>
+    <p>區塊元素（如 p、h1、div）會獨佔一行，可以設定寬度、高度與外距。行內元素（如 span）則與文字排在同一行，無法直接設定寬高。</p>
+
+    <h2 id="sec-7">七、版面配置</h2>
+    <p>float可以讓元素向左或向右浮動，形成兩欄的排版；clear則用來清除浮動，讓後面的元素回到正常排列。</p>
+<pre><code><span class="tk-sel">#side</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">float</span><span class="tk-pun">: </span><span class="tk-kw">left</span><span class="tk-pun">;</span>
+  <span class="tk-prop">width</span><span class="tk-pun">: </span><span class="tk-num">180px</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span>
+
+<span class="tk-sel">#footer</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">clear</span><span class="tk-pun">: </span><span class="tk-kw">both</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre>
+    <p>position用來指定元素的定位方式。static為預設值；relative以元素原本的位置為基準做偏移；absolute以已定位的上層元素為基準；fixed則以瀏覽器視窗為基準，捲動頁面時位置不變。</p>
+  </main>
+
+<h3 class="bott">網頁製作者：鄭旭佑｜學材二｜U11417028</p>
+<a href="#top" class="float-btn">回頂部</a>
+<a class="float-img" href="don’t_click_it.html"></a>
+
+</body>
+</html>

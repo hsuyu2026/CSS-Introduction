@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS屬性詞典</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <h1 class="site-title">CSS屬性詞典</h1>
+    <nav class="site-nav">
+      <a href="index.html">首頁</a>
+      <a href="page1.html">CSS基本觀念</a>
+      <a href="page2.html" class="is-current">CSS屬性詞典</a>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <p>一起來看看我們常用的網頁樣式是怎麼用CSS的不同屬性做出來的吧！點擊目錄中的樣式分類按鈕即可快速前往觀看！</p>
+
+        <nav class="toc">
+      <p class="toc-title">目錄</p>
+      <ul class="toc-list toc-buttons">
+      <li><a href="#cat-1">文字外觀</a></li>
+      <li><a href="#cat-2">文字裝飾與陰影</a></li>
+      <li><a href="#cat-3">文字排列</a></li>
+      <li><a href="#cat-4">背景顏色與透明度</a></li>
+      <li><a href="#cat-5">背景圖片</a></li>
+      <li><a href="#cat-6">尺寸與間距</a></li>
+      <li><a href="#cat-7">邊框與圓角</a></li>
+      <li><a href="#cat-8">版面與定位</a></li>
+      <li><a href="#cat-9">列表與多欄</a></li>
+      </ul>
+    </nav>
+
+<h2 class="category" id="cat-1">文字外觀</h2>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">指定字型</td><td align="left">使用 font-family 設定字型，可以列出多個字型，依序作為備用。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">p</span><span class="tk-sel">.font1</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">font-family</span><span class="tk-pun">: </span><span class="tk-str">"Times New Roman"</span>, <span class="tk-kw">Arial</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">調整文字大小</td><td align="left">使用 font-size 設定大小，可以是像素（px）、em 或百分比（%）。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">p</span><span class="tk-sel">.size1</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">font-size</span><span class="tk-pun">: </span><span class="tk-num">24px</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span>
+
+<span class="tk-sel">p</span><span class="tk-sel">.size2</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">font-size</span><span class="tk-pun">: </span><span class="tk-num">1.5em</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">斜體</td><td align="left">使用 font-style 並設為 italic，文字會以斜體顯示。若設為 oblique，則為傾斜效果。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">p</span><span class="tk-sel">.italic</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">font-style</span><span class="tk-pun">: </span><span class="tk-kw">italic</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">粗體</td><td align="left">使用 font-weight 並設為 bold，文字會以粗體顯示。設為 normal 則恢復一般粗細。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">p</span><span class="tk-sel">.bold</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">font-weight</span><span class="tk-pun">: </span><span class="tk-kw">bold</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">小型大寫字母</td><td align="left">使用 font-variant 並設為 small-caps，小寫字母會以小型的大寫字母顯示。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">p</span><span class="tk-sel">.small</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">font-variant</span><span class="tk-pun">: </span><span class="tk-kw">small-caps</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">一次設定多種文字樣式</td><td align="left">使用 font 縮寫屬性，可在一行中依序設定樣式、粗細、字級與行高、字型。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">p</span><span class="tk-sel">.font3</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">font</span><span class="tk-pun">: </span><span class="tk-kw">italic</span> <span class="tk-kw">bold</span> <span class="tk-num">16px</span>/<span class="tk-num">20px</span> <span class="tk-str">"Times New Roman"</span>, <span class="tk-kw">Arial</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">文字大寫或小寫</td><td align="left">使用 text-transform，設為 uppercase 可全部大寫，lowercase 可全部小寫，capitalize 則是每個字的首字母大寫。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">p</span><span class="tk-sel">.text-uppercase</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">text-transform</span><span class="tk-pun">: </span><span class="tk-kw">uppercase</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">文字顏色</td><td align="left">使用 color 設定文字顏色，可以用顏色名稱、十六進位代碼或 rgb() 表示。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">p</span><span class="tk-sel">.font2</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">color</span><span class="tk-pun">: </span><span class="tk-num">#0000FF</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+
+    <h2 class="category" id="cat-2">文字裝飾與陰影</h2>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">底線</td><td align="left">使用 text-decoration 並設為 underline，文字下方會出現底線。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">a</span><span class="tk-sel">.underline</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">text-decoration</span><span class="tk-pun">: </span><span class="tk-kw">underline</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">上線</td><td align="left">使用 text-decoration 並設為 overline，文字上方會出現線條。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">p</span><span class="tk-sel">.over</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">text-decoration</span><span class="tk-pun">: </span><span class="tk-kw">overline</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">刪除線</td><td align="left">使用 text-decoration 並設為 line-through，文字中央會出現一條橫線。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#test3</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">text-decoration</span><span class="tk-pun">: </span><span class="tk-kw">line-through</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">去除裝飾線</td><td align="left">使用 text-decoration 並設為 none，可以取消連結或其他元素預設的底線。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">a</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">text-decoration</span><span class="tk-pun">: </span><span class="tk-kw">none</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">裝飾線的顏色</td><td align="left">使用 text-decoration-color 設定裝飾線的顏色，需與 text-decoration 搭配使用。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">.text2</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">text-decoration</span><span class="tk-pun">: </span><span class="tk-kw">underline</span><span class="tk-pun">;</span>
+  <span class="tk-prop">text-decoration-color</span><span class="tk-pun">: </span><span class="tk-num">#F0F000</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">文字陰影</td><td align="left">使用 text-shadow，依序設定水平位移、垂直位移、模糊半徑與顏色，即可讓文字產生陰影。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#test1</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">text-shadow</span><span class="tk-pun">: </span><span class="tk-num">5px</span> <span class="tk-num">5px</span> <span class="tk-num">5px</span> <span class="tk-kw">gray</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+
+    <h2 class="category" id="cat-3">文字排列</h2>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">字與字的距離</td><td align="left">使用 letter-spacing 設定字距，正值會加大字距，負值則會縮小字距。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#letterspacing2</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">letter-spacing</span><span class="tk-pun">: </span><span class="tk-num">5px</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">詞與詞的距離</td><td align="left">使用 word-spacing 設定詞距，只對以空白字元分隔的文字生效。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#wordspacing2</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">word-spacing</span><span class="tk-pun">: </span><span class="tk-num">1em</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">行與行的距離</td><td align="left">使用 line-height 設定行高，數字代表文字大小的倍數，也可以用長度值（如 20px）固定行高。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#number2</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">line-height</span><span class="tk-pun">: </span><span class="tk-num">3</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">文字靠左、置中、靠右或左右對齊</td><td align="left">使用 text-align，可設為 left、center、right 或 justify。此屬性作用於區塊元素（如 p、h1、div）內的文字。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#dateinfo</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">text-align</span><span class="tk-pun">: </span><span class="tk-kw">center</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">首行縮排</td><td align="left">使用 text-indent 設定區塊元素第一行文字的縮排距離。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#content</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">text-indent</span><span class="tk-pun">: </span><span class="tk-num">32px</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+
+    <h2 class="category" id="cat-4">背景顏色與透明度</h2>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">背景顏色</td><td align="left">使用 background-color 設定元素的背景顏色。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#bg1</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">background-color</span><span class="tk-pun">: </span><span class="tk-kw">blue</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">半透明效果</td><td align="left">使用 opacity 設定透明度，數值介於 0 到 1 之間，越小越透明。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">.img2</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">opacity</span><span class="tk-pun">: </span><span class="tk-num">0.7</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+
+    <h2 class="category" id="cat-5">背景圖片</h2>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">背景圖片</td><td align="left">使用 background-image 並以 url() 指定圖片路徑，可用於區塊元素與 body。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#bg2</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">background-image</span><span class="tk-pun">: </span><span class="tk-fn">url(</span><span class="tk-str">'img/bg2.jpg'</span>)<span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">背景圖不重複</td><td align="left">使用 background-repeat 並設為 no-repeat，背景圖只會出現一次。設為 repeat 則會重複平鋪。需搭配 background-image 使用。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#bg3</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">background-repeat</span><span class="tk-pun">: </span><span class="tk-kw">no-repeat</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">背景圖的大小</td><td align="left">使用 background-size 設定背景圖的寬度與高度。需搭配 background-image 使用。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#bg3</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">background-size</span><span class="tk-pun">: </span><span class="tk-num">100px</span> <span class="tk-num">150px</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">背景圖的位置</td><td align="left">使用 background-position 設定背景圖的位置，可用 right bottom 等關鍵字，或 30% 40% 等百分比。需搭配 background-image 使用。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#bg3</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">background-position</span><span class="tk-pun">: </span><span class="tk-kw">right</span> <span class="tk-kw">bottom</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">背景固定不隨頁面捲動</td><td align="left">使用 background-attachment 並設為 fixed，背景會固定不動；設為 scroll 則會隨內容捲動。需搭配 background-image 使用。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#bg7</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">background-attachment</span><span class="tk-pun">: </span><span class="tk-kw">fixed</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+
+    <h2 class="category" id="cat-6">尺寸與間距</h2>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">固定寬度與高度</td><td align="left">使用 width 與 height 設定區塊元素的寬高，可用像素或百分比。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#ex2</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">width</span><span class="tk-pun">: </span><span class="tk-num">300px</span><span class="tk-pun">;</span>
+  <span class="tk-prop">height</span><span class="tk-pun">: </span><span class="tk-num">200px</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">寬度的上限</td><td align="left">使用 max-width 設定寬度的上限，超過時元素不會再變寬。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#ex2</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">max-width</span><span class="tk-pun">: </span><span class="tk-num">500px</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">區塊水平置中</td><td align="left">使用 margin 並設為 0 auto，上下外距為 0，左右自動平分，區塊即會水平置中。區塊需要有寬度才能看出效果。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#all</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">width</span><span class="tk-pun">: </span><span class="tk-num">800px</span><span class="tk-pun">;</span>
+  <span class="tk-prop">margin</span><span class="tk-pun">: </span><span class="tk-num">0px</span> <span class="tk-kw">auto</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">元素與其他元素的距離</td><td align="left">使用 margin 設定元素外側的距離，可以用一至四個數值，依序為上、右、下、左。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">div</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">margin</span><span class="tk-pun">: </span><span class="tk-num">30px</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">內容與邊框的距離</td><td align="left">使用 padding 設定元素內側的距離，數值的寫法與 margin 相同，依序為上、右、下、左。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">div</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">padding</span><span class="tk-pun">: </span><span class="tk-num">20px</span> <span class="tk-num">60px</span> <span class="tk-num">100px</span> <span class="tk-num">140px</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+
+    <h2 class="category" id="cat-7">邊框與圓角</h2>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">邊框</td><td align="left">使用 border 設定邊框的粗細、樣式與顏色，依序寫為寬度、樣式、顏色。樣式可為 solid（實線）、dotted（點線）、dashed（虛線）或 double（雙線）。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">span</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">border</span><span class="tk-pun">: </span><span class="tk-num">2px</span> <span class="tk-kw">red</span> <span class="tk-kw">solid</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">圓角</td><td align="left">使用 border-radius 設定圓角的程度，數值越大越圓；設為 50% 時，正方形會變成圓形。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">.img2</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">border-radius</span><span class="tk-pun">: </span><span class="tk-num">50%</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">區塊陰影</td><td align="left">使用 box-shadow 設定區塊的陰影，依序為水平位移、垂直位移、模糊半徑與顏色。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">.div1</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">box-shadow</span><span class="tk-pun">: </span><span class="tk-num">8px</span> <span class="tk-num">8px</span> <span class="tk-num">10px</span> <span class="tk-kw">blue</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+
+    <h2 class="category" id="cat-8">版面與定位</h2>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">區塊與行內顯示</td><td align="left">使用 display 設為 block 可讓元素獨佔一行；設為 inline 則會與其他元素排在同一行。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">h1</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">display</span><span class="tk-pun">: </span><span class="tk-kw">inline</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">向左或向右浮動</td><td align="left">使用 float 並設為 left 或 right，元素會向左或向右浮動，常用於製作兩欄排版。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#side</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">float</span><span class="tk-pun">: </span><span class="tk-kw">left</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">清除浮動</td><td align="left">使用 clear 並設為 both，可讓元素回到正常排列，不再受左右兩側浮動元素的影響。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#footer</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">clear</span><span class="tk-pun">: </span><span class="tk-kw">both</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">指定定位方式</td><td align="left">使用 position，可設為 static（預設）、relative（相對於原位置偏移）、absolute（相對於已定位的上層元素）或 fixed（相對於瀏覽器視窗）。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#box1</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">position</span><span class="tk-pun">: </span><span class="tk-kw">absolute</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">移動定位元素的位置</td><td align="left">搭配 position 使用 top、right、bottom、left，設定元素與該方向邊界的距離。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#box1</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">position</span><span class="tk-pun">: </span><span class="tk-kw">absolute</span><span class="tk-pun">;</span>
+  <span class="tk-prop">top</span><span class="tk-pun">: </span><span class="tk-num">0</span><span class="tk-pun">;</span>
+  <span class="tk-prop">left</span><span class="tk-pun">: </span><span class="tk-num">0</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+
+    <h2 class="category" id="cat-9">列表與多欄</h2>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">列表符號樣式</td><td align="left">使用 list-style-type 設定列表項目（li）的符號，例如 circle（空心圓）、decimal（阿拉伯數字）或 lower-alpha（小寫英文字母）。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">#myUL1</span> <span class="tk-sel">li</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">list-style-type</span><span class="tk-pun">: </span><span class="tk-kw">circle</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">分成多欄</td><td align="left">使用 column-count 設定文字分成的欄數；也可以使用 columns 同時設定欄數與欄寬。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">div</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">column-count</span><span class="tk-pun">: </span><span class="tk-num">3</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">欄與欄的距離</td><td align="left">使用 column-gap 設定多欄之間的距離。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">div</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">column-gap</span><span class="tk-pun">: </span><span class="tk-num">1.5em</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+<table border="1" width="100%">
+  <tr><td align="center" width="30%">欄與欄之間的分隔線</td><td align="left">使用 column-rule-style 設定分隔線樣式（如 solid）、column-rule-color 設定顏色、column-rule-width 設定粗細（如 thin）。</td></tr>
+  <tr><td colspan="2"><pre><code><span class="tk-sel">div</span> <span class="tk-pun">{</span>
+  <span class="tk-prop">column-rule-style</span><span class="tk-pun">: </span><span class="tk-kw">solid</span><span class="tk-pun">;</span>
+  <span class="tk-prop">column-rule-color</span><span class="tk-pun">: </span><span class="tk-kw">blue</span><span class="tk-pun">;</span>
+  <span class="tk-prop">column-rule-width</span><span class="tk-pun">: </span><span class="tk-kw">thin</span><span class="tk-pun">;</span>
+<span class="tk-pun">}</span></code></pre></td></tr>
+</table>
+
+  </main>
+
+<h3 class="bott">⋆｡°✩ 網頁製作者：鄭旭佑｜學材二｜U11417028 ✩°｡⋆</p>
+<a href="#top" class="float-btn">回頂部</a>
+<a class="float-img" href="don’t_click_it.html"></a>
+
+</body>
+</html>
